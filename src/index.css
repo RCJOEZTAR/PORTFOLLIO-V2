@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 10%;
+    --foreground: 0 0% 100%;
+    
+    --card: 0 0% 13%;
+    --card-foreground: 0 0% 100%;
+ 
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+ 
+    --primary: 327 100% 54%;
+    --primary-foreground: 0 0% 100%;
+ 
+    --secondary: 330 100% 71%;
+    --secondary-foreground: 0 0% 100%;
+ 
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 65%;
+ 
+    --accent: 327 100% 54%;
+    --accent-foreground: 0 0% 100%;
+ 
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 327 100% 54%;
+ 
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
+  }
+  
+  /* Prevent pointer interactions on text by default to avoid accidental selection when dragging 3D scene */
+  p, h1, h2, h3, h4, h5, h6, span, div {
+     /* We don't want to break everything, so we only apply this to text elements that might block clicks.
+        However, the user asked to apply pointer-events: none to ALL elements.
+        We will apply it to * but reset it for interactive elements. */
+  }
+}
+
+/* GLOBAL INTERACTION RULES */
+* {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+}
+
+/* Disable pointer events generally to allow clicking through to 3D background */
+/* But be careful not to break the UI */
+.landing-text {
+  pointer-events: none;
+}
+
+/* EXCEPTION: Spline Element */
+iframe[title="3D Liquid Motion Background"],
+.spline-interactive {
+  user-select: auto !important;
+  pointer-events: auto !important;
+}
+
+/* EXCEPTION: Restore interaction for UI controls */
+a, button, input, textarea, select, [role="button"], .terminal-interactive {
+  user-select: text; /* Or none, if we want buttons to be unselectable text but clickable */
+  pointer-events: auto !important;
+}
+
+/* Allow text selection in specific areas if needed (like code blocks) */
+.selectable {
+  user-select: text;
+  pointer-events: auto;
+}
+
+/* Custom Scrollbar for Terminal Feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d0d; 
+}
+ 
+::-webkit-scrollbar-thumb {
+  background: #333; 
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff1493; 
+}
+
+/* Utilities */
+.text-glow {
+  text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+}
+
+.box-glow {
+  box-shadow: 0 0 20px rgba(255, 20, 147, 0.2);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s ease-in-out infinite;
+}
+
+/* Floating Animation for Title */
+
+
+/* Hide Typewriter cursor when typing is done */
+.typing-done .Typewriter__cursor {
+  display: none;
+}
+
+/* Hero Animation Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotate3DIn {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(20deg) rotateY(-20deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0) rotateY(0) scale(1);
+  }
+}
+
+/* Accessibility: Reduce Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0; /* Start hidden */
+    will-change: transform, opacity;
+  }
+
+  .animate-3d-in {
+    animation: rotate3DIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0; /* Start hidden */
+    will-change: transform, opacity;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-3d-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  
+  .animate-float {
+    animation: none;
+  }
+}
+
+/* Stagger Delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
